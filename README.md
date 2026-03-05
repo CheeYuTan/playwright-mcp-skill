@@ -1,6 +1,6 @@
-# Playwright MCP Skill for Cursor AI
+# Playwright MCP Skill for Cursor & Claude Code
 
-A skill that teaches Cursor's AI agent how to use the Playwright MCP server for browser automation — testing web apps, verifying UI changes, filling forms, checking console errors, and taking screenshots.
+A skill that teaches AI agents (Cursor and Claude Code) how to use the Playwright MCP server for browser automation — testing web apps, verifying UI changes, filling forms, checking console errors, and taking screenshots.
 
 ## What's Included
 
@@ -20,21 +20,14 @@ A skill that teaches Cursor's AI agent how to use the Playwright MCP server for 
 
 ## Installation
 
-### Option A: Personal skill (available across all your projects)
+### For Cursor
 
 ```bash
+# Personal skill (available across all your projects)
 git clone https://github.com/CheeYuTan/playwright-mcp-skill.git ~/.cursor/skills/playwright-mcp
 ```
 
-After cloning, your directory should look like:
-
-```
-~/.cursor/skills/
-└── playwright-mcp/
-    └── SKILL.md
-```
-
-### Option B: Project skill (shared with your team via the repo)
+Or as a project skill:
 
 ```bash
 cd your-project
@@ -42,23 +35,51 @@ mkdir -p .cursor/skills
 git clone https://github.com/CheeYuTan/playwright-mcp-skill.git .cursor/skills/playwright-mcp
 ```
 
-### Option C: Just copy the file
+### For Claude Code
 
 ```bash
+# Personal skill (available across all your projects)
+git clone https://github.com/CheeYuTan/playwright-mcp-skill.git ~/.claude/skills/playwright-mcp
+```
+
+Or as a project skill:
+
+```bash
+cd your-project
+mkdir -p .claude/skills
+git clone https://github.com/CheeYuTan/playwright-mcp-skill.git .claude/skills/playwright-mcp
+```
+
+### Just copy the file
+
+```bash
+# For Cursor
 mkdir -p ~/.cursor/skills/playwright-mcp
 curl -o ~/.cursor/skills/playwright-mcp/SKILL.md \
+  https://raw.githubusercontent.com/CheeYuTan/playwright-mcp-skill/main/SKILL.md
+
+# For Claude Code
+mkdir -p ~/.claude/skills/playwright-mcp
+curl -o ~/.claude/skills/playwright-mcp/SKILL.md \
   https://raw.githubusercontent.com/CheeYuTan/playwright-mcp-skill/main/SKILL.md
 ```
 
 ## Prerequisites
 
-You need the Playwright MCP server configured in Cursor:
+You need the Playwright MCP server configured:
 
-1. Open **Cursor Settings** → **MCP**
-2. Add a new MCP server:
-   - **Name**: `playwright`
-   - **Command**: `npx @anthropic-ai/mcp-playwright`
-3. Restart Cursor
+**Cursor:** Go to Settings → MCP → Add server with name `playwright` and command `npx @anthropic-ai/mcp-playwright`, then restart Cursor.
+
+**Claude Code:** Add the MCP server to your `~/.claude/mcp_servers.json`:
+
+```json
+{
+  "playwright": {
+    "command": "npx",
+    "args": ["@anthropic-ai/mcp-playwright"]
+  }
+}
+```
 
 If you get a "browser not installed" error, the agent will automatically call `browser_install` to fix it.
 
